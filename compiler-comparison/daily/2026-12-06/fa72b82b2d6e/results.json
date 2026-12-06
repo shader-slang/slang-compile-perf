@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "complete": false,
+  "kind": "daily",
+  "label": "2026-12-06",
+  "created": "2026-12-06T11:11:39.256529+00:00",
+  "compiler": "2026.23.1-28-gdd5ca459a",
+  "config": {
+    "cases": [
+      "registers_16",
+      "registers_48",
+      "loops_8",
+      "loops_32",
+      "material_8",
+      "material_32"
+    ],
+    "backends": [
+      "cuda",
+      "d3d12"
+    ],
+    "arch": "120",
+    "elements": 2097152,
+    "batches": {
+      "registers_16": 32,
+      "registers_48": 8,
+      "loops_8": 256,
+      "loops_32": 64,
+      "material_8": 2048,
+      "material_32": 512
+    },
+    "compile_samples": 7,
+    "runtime_samples": 10,
+    "profile_samples": 5,
+    "rounds": 3,
+    "max_mad": 0.05,
+    "max_round_spread": 0.05,
+    "min_batch_ms": 20,
+    "compiler_cache_policy": "disabled",
+    "slang_root": "W:\\ghbridge-runner\\_work\\_temp\\comparison-47641596478-1\\package",
+    "compile_driver": "W:\\ghbridge-runner\\_work\\_temp\\comparison-47641596478-1\\build\\compare-compile.exe",
+    "runtime_driver": "W:\\ghbridge-runner\\_work\\_temp\\comparison-47641596478-1\\build\\compare-runtime.exe",
+    "profile_driver": "W:\\ghbridge-runner\\_work\\_temp\\comparison-47641596478-1\\build\\compare-profile.exe",
+    "dxc": "W:\\ghbridge-runner\\_work\\_temp\\comparison-47641596478-1\\dxc\\bin\\x64\\dxcompiler.dll",
+    "nvrtc": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+    "driver_id": "NVIDIA 581.80",
+    "slang_revision": "dd5ca459a7c229bce9d1d1938ef9fafe7e484e25",
+    "reference_dependencies": {
+      "nvrtc": [
+        "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc-builtins64_130.dll"
+      ],
+      "dxc": []
+    },
+    "expected_runtime": {
+      "adapter": "NVIDIA GeForce RTX 5090",
+      "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735"
+    }
+  },
+  "runtime_policy": "gpu-conditioning-1000ms-after-validation-v1",
+  "cache_policy": {
+    "requested": "disabled",
+    "cuda": {
+      "mechanism": "CUDA_CACHE_DISABLE",
+      "value": "1"
+    },
+    "dxc": "No application result cache; fresh compile requests",
+    "slang": "Fresh sessions/modules; global session retained only in warm service",
+    "os_cache": "Not flushed",
+    "runtime_cuda_cache_disable": null,
+    "cold": "Fresh process and compiler context",
+    "warm": "Fresh requests in resident context"
+  },
+  "environment": {
+    "host": "CI-VM",
+    "os": "Windows-11-10.0.26200-SP0",
+    "driver": "NVIDIA 581.80"
+  },
+  "sources": {
+    "shaders/registers_16/main.slang": "c2ffa8f352222a665bae80a210eae5b65563cddc72a8ac46fb4524e70671da18",
+    "shaders/registers_16/reference.cu": "b383a298096c08929208ee8e8ceaaab0a7e46716be52d0e189b81135f62cd7c5",
+    "shaders/registers_16/reference.hlsl": "f771ad369bc8f6201e07b3c648ee4f51ea4bb1e47964a8fc726088a21c13fe62",
+    "shaders/registers_48/main.slang": "5c2d054643ef12f684700fc5f79a6eba8d97310a3b7146c863a84d2509fd476f",
+    "shaders/registers_48/reference.cu": "c54fcee01f1782bcf0aa74e98e7bc2b1b23bd59695fd4c6b6ab95689a89b24c8",
+    "shaders/registers_48/reference.hlsl": "e44676469bafd04de523779d6676f9c3b2aa6cec30566a5ce26885f02ce498fb",
+    "shaders/loops_8/main.slang": "a2e5cd9cc38ca050003810216cff9a8a88539aae43de8fb09e9c1853816f8889",
+    "shaders/loops_8/reference.cu": "e5674af9131697f0689666c849bd5868c73ffea9dfc3b9faa91177e26a75761d",
+    "shaders/loops_8/reference.hlsl": "e0a0ea724c5c133d4ff15ac24381303a8ead1121a2e255eb3984247aed874c95",
+    "shaders/loops_32/main.slang": "964129b8139cae903cbcd41fa4bbe73f8360b606d3b27e7abd76a1042ec88408",
+    "shaders/loops_32/reference.cu": "f81bbe783808e6e9b8241651080878cf62cb4582be2c2a62d23dfc2161e1701a",
+    "shaders/loops_32/reference.hlsl": "21dad533be1df30c113efeaf73e809ffce75734d8c96e19fd5b15008bbbf1745",
+    "shaders/material_8/main.slang": "1e5b230a3ed57c650f10d44ac6cce003510e9d76fc0881f10567cbf7cd4055ad",
+    "shaders/material_8/reference.cu": "aff3ad6ca7ef7686f8119c0e7d166989551fd0ef1ac616789c41c994b0ebf63d",
+    "shaders/material_8/reference.hlsl": "536dcba95712024e1945f759c31828a2279cef3e8d88afd827b1d528d720a33c",
+    "shaders/material_32/main.slang": "f3a70f8208ae850d199011a1bb41010b88bee52916993468662084430e0a4cd8",
+    "shaders/material_32/reference.cu": "3de499305e109af37bf90b8c8984df8f47c3833621846466cfcabf59a7dd2346",
+    "shaders/material_32/reference.hlsl": "7423bdd2a71e7ccfc29021c5f5d8c713cc24987e458b2c6fb760461f31020e10"
+  },
+  "harness": {
+    "native/binary-cache.h": "88083aa1518e3a81fe246fd30750a9a0d0c6dd84482a1d5e45ab0319819ef40a",
+    "native/compile.cpp": "4f5d77e8020c868bca8af0dafae7c172de9dc49cbed4244cbe05c31feee6ccb5",
+    "native/runtime.cpp": "420beed33b007a1fc25b7967ed078e6b5f5e9f24dd2c65873bdc1d5e9fff21ce",
+    "suite.py": "5bcbf3bd22e86257d900ad4af13aad7d36c639c9a8a23e8c11d6b7fead522ee9",
+    "measure.py": "50ccc0d94989ad5c5a25c03a5d77c8aa0f39a2a079622b11d80aca99bece8923",
+    "profile_worker.py": "286a2b76ce769cb8842bebb2d9c91539d59f140bf4f99b3a964dd9bc77410304",
+    "runtime_quality.py": "899526a99a0ffe2413989b1112aa8ac2404bf7c6cae9e5065009e7242ee592a3"
+  },
+  "libraries": {
+    "slang": "e5297d5ccf99c5f8d653e64a76085a51681ce4ca224f780a4a198b821167ac3b",
+    "dxc": "518cca724267f5d89e1ab5610b70cdcb29311ed65bb9f20ce956f451e7245238",
+    "nvrtc": "28d1021a82003f4aed742ea36ece1d595e32a107f915dfbd07d3ee8764858bce"
+  },
+  "binaries": {
+    "compile_driver": "ac8cd8bf3bbe55b563b8c2798c1e3beee8b9f9b3ea1ada5308a064b19ff514e7",
+    "runtime_driver": "4eb6918a3e5192a4e8ba8df190169d4586398aa7fb2cda6d7bc1cb6cc5c2509c",
+    "profile_driver": "604f1014b54b0fe29de21084c28d40dfa144f484517ab69201accf49ab8d6674"
+  },
+  "rows": [],
+  "reference_dependencies": {
+    "nvrtc": {
+      "nvrtc-builtins64_130.dll": "cd4ce3e0351b0d10f43b07c667782028420e03858999fab65207c40a28546d19"
+    },
+    "dxc": {}
+  },
+  "error": "PTX target mismatch"
+}
