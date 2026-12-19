@@ -20,7 +20,7 @@ Scaling null: n scales call sites against a FIXED 6-overload candidate set;
 ideal resolution cost is O(n).</p><p style='color:#666;font-size:13px'><b>bucket:</b> typecheck &nbsp;·&nbsp; <b>compile mode:</b> module &nbsp;·&nbsp; <b>flags:</b> <code>(none)</code> &nbsp;·&nbsp; <b>default N:</b> 200</p><h2 style='font-size:17px;margin:26px 0 8px;border-bottom:2px solid #eee;padding-bottom:4px'>Phase composition across releases</h2><p style='color:#666;font-size:13px;max-width:900px'>Full sub-counter decomposition of <code>compileInner</code> &mdash; named leaf timers plus <code>(self)</code> residuals (a parent's time not covered by a named child, e.g. the autodiff transform in <code>linkAndOptimizeIR (self)</code>). Topmost band traces compileInner; hover a band for its phase.</p><div style='border:1px solid #eee;border-radius:6px;padding:8px;overflow:auto'><h3 style='font-size:15px;margin:18px 0 4px;color:#333'>Across releases</h3><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1132" height="716" viewBox="0 0 1132 716" preserveAspectRatio="xMidYMid meet" font-family="sans-serif" font-size="13">
 <rect width="1132" height="716" fill="white"/>
 <text x="12" y="30" font-size="20" font-weight="bold">vector_matrix_overload_set — Across releases (median ms)</text>
-<text x="68" y="60" font-size="15" font-weight="600" fill="#1a1a1a">vector_matrix_overload_set<tspan fill="#888" font-weight="400" text-decoration="none">  1.02×</tspan></text>
+<text x="68" y="60" font-size="15" font-weight="600" fill="#1a1a1a">vector_matrix_overload_set<tspan fill="#888" font-weight="400" text-decoration="none">  0.97×</tspan></text>
 <line x1="68.0" y1="516.0" x2="1108.0" y2="516.0" stroke="#eee"/>
 <text x="64.0" y="519.0" text-anchor="end" fill="#999">0.0</text>
 <line x1="68.0" y1="296.0" x2="1108.0" y2="296.0" stroke="#eee"/>
@@ -31,56 +31,58 @@ ideal resolution cost is O(n).</p><p style='color:#666;font-size:13px'><b>bucket
 <line x1="68.0" y1="516.0" x2="1108.0" y2="516.0" stroke="#333"/>
 <line x1="68.0" y1="516.0" x2="68.0" y2="519.0" stroke="#999"/>
 <text x="68.0" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 68.0 531.0)">25.12</text>
-<line x1="115.3" y1="516.0" x2="115.3" y2="519.0" stroke="#999"/>
-<text x="115.3" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 115.3 531.0)">25.14</text>
-<line x1="162.5" y1="516.0" x2="162.5" y2="519.0" stroke="#999"/>
-<text x="162.5" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 162.5 531.0)">25.16</text>
-<line x1="209.8" y1="516.0" x2="209.8" y2="519.0" stroke="#999"/>
-<text x="209.8" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 209.8 531.0)">25.18</text>
-<line x1="257.1" y1="516.0" x2="257.1" y2="519.0" stroke="#999"/>
-<text x="257.1" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 257.1 531.0)">25.20</text>
-<line x1="304.4" y1="516.0" x2="304.4" y2="519.0" stroke="#999"/>
-<text x="304.4" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 304.4 531.0)">25.22</text>
-<line x1="351.6" y1="516.0" x2="351.6" y2="519.0" stroke="#999"/>
-<text x="351.6" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 351.6 531.0)">25.24</text>
-<line x1="398.9" y1="516.0" x2="398.9" y2="519.0" stroke="#999"/>
-<text x="398.9" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 398.9 531.0)">26.2</text>
-<line x1="446.2" y1="516.0" x2="446.2" y2="519.0" stroke="#999"/>
-<text x="446.2" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 446.2 531.0)">26.4</text>
-<line x1="493.5" y1="516.0" x2="493.5" y2="519.0" stroke="#999"/>
-<text x="493.5" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 493.5 531.0)">26.7</text>
-<line x1="540.7" y1="516.0" x2="540.7" y2="519.0" stroke="#999"/>
-<text x="540.7" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 540.7 531.0)">26.9</text>
-<line x1="588.0" y1="516.0" x2="588.0" y2="519.0" stroke="#999"/>
-<text x="588.0" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 588.0 531.0)">26.11</text>
-<line x1="635.3" y1="516.0" x2="635.3" y2="519.0" stroke="#999"/>
-<text x="635.3" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 635.3 531.0)">26.13</text>
-<line x1="682.5" y1="516.0" x2="682.5" y2="519.0" stroke="#999"/>
-<text x="682.5" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 682.5 531.0)">26.14</text>
-<line x1="729.8" y1="516.0" x2="729.8" y2="519.0" stroke="#999"/>
-<text x="729.8" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 729.8 531.0)">26.16</text>
-<line x1="777.1" y1="516.0" x2="777.1" y2="519.0" stroke="#999"/>
-<text x="777.1" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 777.1 531.0)">26.17</text>
-<line x1="824.4" y1="516.0" x2="824.4" y2="519.0" stroke="#999"/>
-<text x="824.4" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 824.4 531.0)">26.18</text>
-<line x1="871.6" y1="516.0" x2="871.6" y2="519.0" stroke="#999"/>
-<text x="871.6" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 871.6 531.0)">26.18.2</text>
-<line x1="918.9" y1="516.0" x2="918.9" y2="519.0" stroke="#999"/>
-<text x="918.9" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 918.9 531.0)">26.19</text>
-<line x1="966.2" y1="516.0" x2="966.2" y2="519.0" stroke="#999"/>
-<text x="966.2" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 966.2 531.0)">26.21</text>
-<line x1="1013.5" y1="516.0" x2="1013.5" y2="519.0" stroke="#999"/>
-<text x="1013.5" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 1013.5 531.0)">26.22.1</text>
-<line x1="1060.7" y1="516.0" x2="1060.7" y2="519.0" stroke="#999"/>
-<text x="1060.7" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 1060.7 531.0)">26.23.1</text>
+<line x1="114.2" y1="516.0" x2="114.2" y2="519.0" stroke="#999"/>
+<text x="114.2" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 114.2 531.0)">25.14</text>
+<line x1="160.4" y1="516.0" x2="160.4" y2="519.0" stroke="#999"/>
+<text x="160.4" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 160.4 531.0)">25.16</text>
+<line x1="206.7" y1="516.0" x2="206.7" y2="519.0" stroke="#999"/>
+<text x="206.7" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 206.7 531.0)">25.18</text>
+<line x1="252.9" y1="516.0" x2="252.9" y2="519.0" stroke="#999"/>
+<text x="252.9" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 252.9 531.0)">25.20</text>
+<line x1="299.1" y1="516.0" x2="299.1" y2="519.0" stroke="#999"/>
+<text x="299.1" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 299.1 531.0)">25.22</text>
+<line x1="345.3" y1="516.0" x2="345.3" y2="519.0" stroke="#999"/>
+<text x="345.3" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 345.3 531.0)">25.24</text>
+<line x1="391.6" y1="516.0" x2="391.6" y2="519.0" stroke="#999"/>
+<text x="391.6" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 391.6 531.0)">26.2</text>
+<line x1="437.8" y1="516.0" x2="437.8" y2="519.0" stroke="#999"/>
+<text x="437.8" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 437.8 531.0)">26.4</text>
+<line x1="484.0" y1="516.0" x2="484.0" y2="519.0" stroke="#999"/>
+<text x="484.0" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 484.0 531.0)">26.7</text>
+<line x1="530.2" y1="516.0" x2="530.2" y2="519.0" stroke="#999"/>
+<text x="530.2" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 530.2 531.0)">26.9</text>
+<line x1="576.4" y1="516.0" x2="576.4" y2="519.0" stroke="#999"/>
+<text x="576.4" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 576.4 531.0)">26.11</text>
+<line x1="622.7" y1="516.0" x2="622.7" y2="519.0" stroke="#999"/>
+<text x="622.7" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 622.7 531.0)">26.13</text>
+<line x1="668.9" y1="516.0" x2="668.9" y2="519.0" stroke="#999"/>
+<text x="668.9" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 668.9 531.0)">26.14</text>
+<line x1="715.1" y1="516.0" x2="715.1" y2="519.0" stroke="#999"/>
+<text x="715.1" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 715.1 531.0)">26.16</text>
+<line x1="761.3" y1="516.0" x2="761.3" y2="519.0" stroke="#999"/>
+<text x="761.3" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 761.3 531.0)">26.17</text>
+<line x1="807.6" y1="516.0" x2="807.6" y2="519.0" stroke="#999"/>
+<text x="807.6" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 807.6 531.0)">26.18</text>
+<line x1="853.8" y1="516.0" x2="853.8" y2="519.0" stroke="#999"/>
+<text x="853.8" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 853.8 531.0)">26.18.2</text>
+<line x1="900.0" y1="516.0" x2="900.0" y2="519.0" stroke="#999"/>
+<text x="900.0" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 900.0 531.0)">26.19</text>
+<line x1="946.2" y1="516.0" x2="946.2" y2="519.0" stroke="#999"/>
+<text x="946.2" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 946.2 531.0)">26.21</text>
+<line x1="992.4" y1="516.0" x2="992.4" y2="519.0" stroke="#999"/>
+<text x="992.4" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 992.4 531.0)">26.22.1</text>
+<line x1="1038.7" y1="516.0" x2="1038.7" y2="519.0" stroke="#999"/>
+<text x="1038.7" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 1038.7 531.0)">26.23.1</text>
+<line x1="1084.9" y1="516.0" x2="1084.9" y2="519.0" stroke="#999"/>
+<text x="1084.9" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 1084.9 531.0)">26.24.1</text>
 <line x1="1108.0" y1="516.0" x2="1108.0" y2="519.0" stroke="#999"/>
-<text x="1108.0" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 1108.0 531.0)">26.24.1</text>
-<polygon points="588.0,500.2 611.6,500.9 635.3,497.9 682.5,499.0 729.8,501.1 777.1,499.7 824.4,502.5 848.0,501.6 871.6,501.4 895.3,502.0 918.9,501.8 942.5,503.2 966.2,503.3 989.8,502.0 1013.5,501.3 1037.1,501.3 1060.7,501.6 1084.4,501.7 1108.0,495.5 1108.0,516.0 1084.4,516.0 1060.7,516.0 1037.1,516.0 1013.5,516.0 989.8,516.0 966.2,516.0 942.5,516.0 918.9,516.0 895.3,516.0 871.6,516.0 848.0,516.0 824.4,516.0 777.1,516.0 729.8,516.0 682.5,516.0 635.3,516.0 611.6,516.0 588.0,516.0" fill="#c7e9c0" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — parseTranslationUnit</title></polygon>
-<polygon points="588.0,297.9 611.6,293.5 635.3,268.8 682.5,274.7 729.8,292.4 777.1,291.6 824.4,310.0 848.0,288.1 871.6,294.3 895.3,306.9 918.9,303.5 942.5,282.6 966.2,292.4 989.8,271.6 1013.5,272.3 1037.1,276.5 1060.7,293.5 1084.4,272.7 1108.0,275.8 1108.0,495.5 1084.4,501.7 1060.7,501.6 1037.1,501.3 1013.5,501.3 989.8,502.0 966.2,503.3 942.5,503.2 918.9,501.8 895.3,502.0 871.6,501.4 848.0,501.6 824.4,502.5 777.1,499.7 729.8,501.1 682.5,499.0 635.3,497.9 611.6,500.9 588.0,500.2" fill="#41ab5d" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — SemanticChecking</title></polygon>
-<polygon points="588.0,205.2 611.6,198.0 635.3,147.0 682.5,187.7 729.8,211.3 777.1,200.6 824.4,235.8 848.0,196.0 871.6,205.3 895.3,236.9 918.9,231.5 942.5,198.5 966.2,218.3 989.8,198.3 1013.5,190.8 1037.1,202.2 1060.7,226.0 1084.4,195.7 1108.0,201.1 1108.0,275.8 1084.4,272.7 1060.7,293.5 1037.1,276.5 1013.5,272.3 989.8,271.6 966.2,292.4 942.5,282.6 918.9,303.5 895.3,306.9 871.6,294.3 848.0,288.1 824.4,310.0 777.1,291.6 729.8,292.4 682.5,274.7 635.3,268.8 611.6,293.5 588.0,297.9" fill="#006d2c" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — generateIR</title></polygon>
-<polygon points="588.0,204.7 611.6,195.0 635.3,146.7 682.5,185.9 729.8,211.3 777.1,194.7 824.4,233.5 848.0,194.9 871.6,205.1 895.3,235.4 918.9,229.2 942.5,198.1 966.2,216.6 989.8,197.7 1013.5,185.2 1037.1,201.4 1060.7,224.7 1084.4,191.7 1108.0,200.7 1108.0,201.1 1084.4,195.7 1060.7,226.0 1037.1,202.2 1013.5,190.8 989.8,198.3 966.2,218.3 942.5,198.5 918.9,231.5 895.3,236.9 871.6,205.3 848.0,196.0 824.4,235.8 777.1,200.6 729.8,211.3 682.5,187.7 635.3,147.0 611.6,198.0 588.0,205.2" fill="#74c476" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — frontEndExecute (self)</title></polygon>
-<polygon points="588.0,171.5 611.6,161.5 635.3,108.9 682.5,153.9 729.8,180.3 777.1,162.9 824.4,200.7 848.0,161.7 871.6,175.5 895.3,207.2 918.9,201.4 942.5,168.7 966.2,187.4 989.8,169.1 1013.5,155.3 1037.1,172.8 1060.7,196.9 1084.4,162.2 1108.0,167.5 1108.0,200.7 1084.4,191.7 1060.7,224.7 1037.1,201.4 1013.5,185.2 989.8,197.7 966.2,216.6 942.5,198.1 918.9,229.2 895.3,235.4 871.6,205.1 848.0,194.9 824.4,233.5 777.1,194.7 729.8,211.3 682.5,185.9 635.3,146.7 611.6,195.0 588.0,204.7" fill="#e6550d" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — generateOutput (self)</title></polygon>
-<polygon points="588.0,171.5 611.6,160.6 635.3,108.6 682.5,153.8 729.8,180.2 777.1,162.8 824.4,200.3 848.0,161.4 871.6,172.5 895.3,207.1 918.9,201.4 942.5,168.7 966.2,187.2 989.8,169.1 1013.5,155.0 1037.1,172.8 1060.7,196.9 1084.4,162.1 1108.0,165.7 1108.0,167.5 1084.4,162.2 1060.7,196.9 1037.1,172.8 1013.5,155.3 989.8,169.1 966.2,187.4 942.5,168.7 918.9,201.4 895.3,207.2 871.6,175.5 848.0,161.7 824.4,200.7 777.1,162.9 729.8,180.3 682.5,153.9 635.3,108.9 611.6,161.5 588.0,171.5" fill="#969696" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — compileInner (self)</title></polygon>
+<text x="1108.0" y="531.0" text-anchor="end" fill="#666" transform="rotate(-50 1108.0 531.0)">26.24.2</text>
+<polygon points="576.4,500.2 599.6,500.9 622.7,497.9 668.9,499.0 715.1,501.1 761.3,499.7 807.6,502.5 830.7,501.6 853.8,501.4 876.9,502.0 900.0,501.8 923.1,503.2 946.2,503.3 969.3,502.0 992.4,501.3 1015.6,501.3 1038.7,501.6 1061.8,501.7 1084.9,495.5 1108.0,497.8 1108.0,516.0 1084.9,516.0 1061.8,516.0 1038.7,516.0 1015.6,516.0 992.4,516.0 969.3,516.0 946.2,516.0 923.1,516.0 900.0,516.0 876.9,516.0 853.8,516.0 830.7,516.0 807.6,516.0 761.3,516.0 715.1,516.0 668.9,516.0 622.7,516.0 599.6,516.0 576.4,516.0" fill="#c7e9c0" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — parseTranslationUnit</title></polygon>
+<polygon points="576.4,297.9 599.6,293.5 622.7,268.8 668.9,274.7 715.1,292.4 761.3,291.6 807.6,310.0 830.7,288.1 853.8,294.3 876.9,306.9 900.0,303.5 923.1,282.6 946.2,292.4 969.3,271.6 992.4,272.3 1015.6,276.5 1038.7,293.5 1061.8,272.7 1084.9,275.8 1108.0,285.8 1108.0,497.8 1084.9,495.5 1061.8,501.7 1038.7,501.6 1015.6,501.3 992.4,501.3 969.3,502.0 946.2,503.3 923.1,503.2 900.0,501.8 876.9,502.0 853.8,501.4 830.7,501.6 807.6,502.5 761.3,499.7 715.1,501.1 668.9,499.0 622.7,497.9 599.6,500.9 576.4,500.2" fill="#41ab5d" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — SemanticChecking</title></polygon>
+<polygon points="576.4,205.2 599.6,198.0 622.7,147.0 668.9,187.7 715.1,211.3 761.3,200.6 807.6,235.8 830.7,196.0 853.8,205.3 876.9,236.9 900.0,231.5 923.1,198.5 946.2,218.3 969.3,198.3 992.4,190.8 1015.6,202.2 1038.7,226.0 1061.8,195.7 1084.9,201.1 1108.0,214.2 1108.0,285.8 1084.9,275.8 1061.8,272.7 1038.7,293.5 1015.6,276.5 992.4,272.3 969.3,271.6 946.2,292.4 923.1,282.6 900.0,303.5 876.9,306.9 853.8,294.3 830.7,288.1 807.6,310.0 761.3,291.6 715.1,292.4 668.9,274.7 622.7,268.8 599.6,293.5 576.4,297.9" fill="#006d2c" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — generateIR</title></polygon>
+<polygon points="576.4,204.7 599.6,195.0 622.7,146.7 668.9,185.9 715.1,211.3 761.3,194.7 807.6,233.5 830.7,194.9 853.8,205.1 876.9,235.4 900.0,229.2 923.1,198.1 946.2,216.6 969.3,197.7 992.4,185.2 1015.6,201.4 1038.7,224.7 1061.8,191.7 1084.9,200.7 1108.0,211.1 1108.0,214.2 1084.9,201.1 1061.8,195.7 1038.7,226.0 1015.6,202.2 992.4,190.8 969.3,198.3 946.2,218.3 923.1,198.5 900.0,231.5 876.9,236.9 853.8,205.3 830.7,196.0 807.6,235.8 761.3,200.6 715.1,211.3 668.9,187.7 622.7,147.0 599.6,198.0 576.4,205.2" fill="#74c476" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — frontEndExecute (self)</title></polygon>
+<polygon points="576.4,171.5 599.6,161.5 622.7,108.9 668.9,153.9 715.1,180.3 761.3,162.9 807.6,200.7 830.7,161.7 853.8,175.5 876.9,207.2 900.0,201.4 923.1,168.7 946.2,187.4 969.3,169.1 992.4,155.3 1015.6,172.8 1038.7,196.9 1061.8,162.2 1084.9,167.5 1108.0,182.8 1108.0,211.1 1084.9,200.7 1061.8,191.7 1038.7,224.7 1015.6,201.4 992.4,185.2 969.3,197.7 946.2,216.6 923.1,198.1 900.0,229.2 876.9,235.4 853.8,205.1 830.7,194.9 807.6,233.5 761.3,194.7 715.1,211.3 668.9,185.9 622.7,146.7 599.6,195.0 576.4,204.7" fill="#e6550d" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — generateOutput (self)</title></polygon>
+<polygon points="576.4,171.5 599.6,160.6 622.7,108.6 668.9,153.8 715.1,180.2 761.3,162.8 807.6,200.3 830.7,161.4 853.8,172.5 876.9,207.1 900.0,201.4 923.1,168.7 946.2,187.2 969.3,169.1 992.4,155.0 1015.6,172.8 1038.7,196.9 1061.8,162.1 1084.9,165.7 1108.0,181.9 1108.0,182.8 1084.9,167.5 1061.8,162.2 1038.7,196.9 1015.6,172.8 992.4,155.3 969.3,169.1 946.2,187.4 923.1,168.7 900.0,201.4 876.9,207.2 853.8,175.5 830.7,161.7 807.6,200.7 761.3,162.9 715.1,180.3 668.9,153.9 622.7,108.9 599.6,161.5 576.4,171.5" fill="#969696" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — compileInner (self)</title></polygon>
 <text x="12" y="578" fill="#666" font-weight="600">phase buckets</text>
 <rect x="12" y="586" width="12" height="12" fill="#c7e9c0"/>
 <text x="28" y="596" fill="#222">parseTranslationUnit</text>
@@ -127,7 +129,7 @@ ideal resolution cost is O(n).</p><p style='color:#666;font-size:13px'><b>bucket
 </svg><h3 style='font-size:15px;margin:18px 0 4px;color:#333'>Daily tip-of-tree (last 30 days)</h3><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1132" height="716" viewBox="0 0 1132 716" preserveAspectRatio="xMidYMid meet" font-family="sans-serif" font-size="13">
 <rect width="1132" height="716" fill="white"/>
 <text x="12" y="30" font-size="20" font-weight="bold">vector_matrix_overload_set — Daily tip-of-tree (last 30 days) (median ms)</text>
-<text x="68" y="60" font-size="15" font-weight="600" fill="#1a1a1a">vector_matrix_overload_set<tspan fill="#888" font-weight="400" text-decoration="none">  0.94×</tspan></text>
+<text x="68" y="60" font-size="15" font-weight="600" fill="#1a1a1a">vector_matrix_overload_set<tspan fill="#888" font-weight="400" text-decoration="none">  0.96×</tspan></text>
 <line x1="68.0" y1="516.0" x2="1108.0" y2="516.0" stroke="#eee"/>
 <text x="64.0" y="519.0" text-anchor="end" fill="#999">0.0</text>
 <line x1="68.0" y1="296.0" x2="1108.0" y2="296.0" stroke="#eee"/>
@@ -137,71 +139,71 @@ ideal resolution cost is O(n).</p><p style='color:#666;font-size:13px'><b>bucket
 <line x1="68.0" y1="76.0" x2="68.0" y2="516.0" stroke="#333"/>
 <line x1="68.0" y1="516.0" x2="1108.0" y2="516.0" stroke="#333"/>
 <line x1="68.0" y1="516.0" x2="68.0" y2="519.0" stroke="#999"/>
-<text x="68.0" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 68.0 531.0)">11-18</text>
+<text x="68.0" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 68.0 531.0)">11-20</text>
 <line x1="103.9" y1="516.0" x2="103.9" y2="519.0" stroke="#999"/>
-<text x="103.9" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 103.9 531.0)">11-20</text>
+<text x="103.9" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 103.9 531.0)">11-21</text>
 <line x1="139.7" y1="516.0" x2="139.7" y2="519.0" stroke="#999"/>
-<text x="139.7" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 139.7 531.0)">11-21</text>
+<text x="139.7" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 139.7 531.0)">11-22</text>
 <line x1="175.6" y1="516.0" x2="175.6" y2="519.0" stroke="#999"/>
-<text x="175.6" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 175.6 531.0)">11-22</text>
+<text x="175.6" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 175.6 531.0)">11-23</text>
 <line x1="211.4" y1="516.0" x2="211.4" y2="519.0" stroke="#999"/>
-<text x="211.4" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 211.4 531.0)">11-23</text>
+<text x="211.4" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 211.4 531.0)">11-24</text>
 <line x1="247.3" y1="516.0" x2="247.3" y2="519.0" stroke="#999"/>
-<text x="247.3" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 247.3 531.0)">11-24</text>
+<text x="247.3" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 247.3 531.0)">11-25</text>
 <line x1="283.2" y1="516.0" x2="283.2" y2="519.0" stroke="#999"/>
-<text x="283.2" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 283.2 531.0)">11-25</text>
+<text x="283.2" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 283.2 531.0)">11-26</text>
 <line x1="319.0" y1="516.0" x2="319.0" y2="519.0" stroke="#999"/>
-<text x="319.0" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 319.0 531.0)">11-26</text>
+<text x="319.0" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 319.0 531.0)">11-27</text>
 <line x1="354.9" y1="516.0" x2="354.9" y2="519.0" stroke="#999"/>
-<text x="354.9" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 354.9 531.0)">11-27</text>
+<text x="354.9" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 354.9 531.0)">11-28</text>
 <line x1="390.8" y1="516.0" x2="390.8" y2="519.0" stroke="#999"/>
-<text x="390.8" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 390.8 531.0)">11-28</text>
+<text x="390.8" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 390.8 531.0)">11-29</text>
 <line x1="426.6" y1="516.0" x2="426.6" y2="519.0" stroke="#999"/>
-<text x="426.6" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 426.6 531.0)">11-29</text>
+<text x="426.6" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 426.6 531.0)">11-30</text>
 <line x1="462.5" y1="516.0" x2="462.5" y2="519.0" stroke="#999"/>
-<text x="462.5" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 462.5 531.0)">11-30</text>
+<text x="462.5" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 462.5 531.0)">12-01</text>
 <line x1="498.3" y1="516.0" x2="498.3" y2="519.0" stroke="#999"/>
-<text x="498.3" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 498.3 531.0)">12-01</text>
+<text x="498.3" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 498.3 531.0)">12-02</text>
 <line x1="534.2" y1="516.0" x2="534.2" y2="519.0" stroke="#999"/>
-<text x="534.2" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 534.2 531.0)">12-02</text>
+<text x="534.2" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 534.2 531.0)">12-03</text>
 <line x1="570.1" y1="516.0" x2="570.1" y2="519.0" stroke="#999"/>
-<text x="570.1" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 570.1 531.0)">12-03</text>
+<text x="570.1" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 570.1 531.0)">12-04</text>
 <line x1="605.9" y1="516.0" x2="605.9" y2="519.0" stroke="#999"/>
-<text x="605.9" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 605.9 531.0)">12-04</text>
+<text x="605.9" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 605.9 531.0)">12-05</text>
 <line x1="641.8" y1="516.0" x2="641.8" y2="519.0" stroke="#999"/>
-<text x="641.8" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 641.8 531.0)">12-05</text>
+<text x="641.8" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 641.8 531.0)">12-06</text>
 <line x1="677.7" y1="516.0" x2="677.7" y2="519.0" stroke="#999"/>
-<text x="677.7" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 677.7 531.0)">12-06</text>
+<text x="677.7" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 677.7 531.0)">12-07</text>
 <line x1="713.5" y1="516.0" x2="713.5" y2="519.0" stroke="#999"/>
-<text x="713.5" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 713.5 531.0)">12-07</text>
+<text x="713.5" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 713.5 531.0)">12-08</text>
 <line x1="749.4" y1="516.0" x2="749.4" y2="519.0" stroke="#999"/>
-<text x="749.4" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 749.4 531.0)">12-08</text>
+<text x="749.4" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 749.4 531.0)">12-09</text>
 <line x1="785.2" y1="516.0" x2="785.2" y2="519.0" stroke="#999"/>
-<text x="785.2" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 785.2 531.0)">12-09</text>
+<text x="785.2" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 785.2 531.0)">12-10</text>
 <line x1="821.1" y1="516.0" x2="821.1" y2="519.0" stroke="#999"/>
-<text x="821.1" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 821.1 531.0)">12-10</text>
+<text x="821.1" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 821.1 531.0)">12-11</text>
 <line x1="857.0" y1="516.0" x2="857.0" y2="519.0" stroke="#999"/>
-<text x="857.0" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 857.0 531.0)">12-11</text>
+<text x="857.0" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 857.0 531.0)">12-12</text>
 <line x1="892.8" y1="516.0" x2="892.8" y2="519.0" stroke="#999"/>
-<text x="892.8" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 892.8 531.0)">12-12</text>
+<text x="892.8" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 892.8 531.0)">12-13</text>
 <line x1="928.7" y1="516.0" x2="928.7" y2="519.0" stroke="#999"/>
-<text x="928.7" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 928.7 531.0)">12-13</text>
+<text x="928.7" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 928.7 531.0)">12-14</text>
 <line x1="964.6" y1="516.0" x2="964.6" y2="519.0" stroke="#999"/>
-<text x="964.6" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 964.6 531.0)">12-14</text>
+<text x="964.6" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 964.6 531.0)">12-15</text>
 <line x1="1000.4" y1="516.0" x2="1000.4" y2="519.0" stroke="#999"/>
-<text x="1000.4" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 1000.4 531.0)">12-15</text>
+<text x="1000.4" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 1000.4 531.0)">12-16</text>
 <line x1="1036.3" y1="516.0" x2="1036.3" y2="519.0" stroke="#999"/>
-<text x="1036.3" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 1036.3 531.0)">12-16</text>
+<text x="1036.3" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 1036.3 531.0)">12-17</text>
 <line x1="1072.1" y1="516.0" x2="1072.1" y2="519.0" stroke="#999"/>
-<text x="1072.1" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 1072.1 531.0)">12-17</text>
+<text x="1072.1" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 1072.1 531.0)">12-18</text>
 <line x1="1108.0" y1="516.0" x2="1108.0" y2="519.0" stroke="#999"/>
-<text x="1108.0" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 1108.0 531.0)">12-18</text>
-<polygon points="68.0,502.1 103.9,501.9 139.7,501.5 175.6,501.5 211.4,501.2 247.3,501.6 283.2,501.6 319.0,501.5 354.9,501.5 390.8,501.5 426.6,501.3 462.5,501.5 498.3,501.3 534.2,501.5 570.1,501.6 605.9,501.5 641.8,501.4 677.7,501.2 713.5,501.7 749.4,501.6 785.2,502.1 821.1,501.8 857.0,501.5 892.8,492.7 928.7,492.5 964.6,492.2 1000.4,492.4 1036.3,492.2 1072.1,491.7 1108.0,494.3 1108.0,516.0 1072.1,516.0 1036.3,516.0 1000.4,516.0 964.6,516.0 928.7,516.0 892.8,516.0 857.0,516.0 821.1,516.0 785.2,516.0 749.4,516.0 713.5,516.0 677.7,516.0 641.8,516.0 605.9,516.0 570.1,516.0 534.2,516.0 498.3,516.0 462.5,516.0 426.6,516.0 390.8,516.0 354.9,516.0 319.0,516.0 283.2,516.0 247.3,516.0 211.4,516.0 175.6,516.0 139.7,516.0 103.9,516.0 68.0,516.0" fill="#c7e9c0" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — parseTranslationUnit</title></polygon>
-<polygon points="68.0,239.1 103.9,247.2 139.7,252.8 175.6,255.7 211.4,247.6 247.3,236.5 283.2,248.9 319.0,250.4 354.9,241.9 390.8,248.4 426.6,248.8 462.5,252.8 498.3,242.5 534.2,251.9 570.1,253.0 605.9,248.3 641.8,255.0 677.7,252.3 713.5,254.7 749.4,250.7 785.2,249.8 821.1,240.0 857.0,243.5 892.8,227.3 928.7,240.0 964.6,234.6 1000.4,236.6 1036.3,232.7 1072.1,232.1 1108.0,258.9 1108.0,494.3 1072.1,491.7 1036.3,492.2 1000.4,492.4 964.6,492.2 928.7,492.5 892.8,492.7 857.0,501.5 821.1,501.8 785.2,502.1 749.4,501.6 713.5,501.7 677.7,501.2 641.8,501.4 605.9,501.5 570.1,501.6 534.2,501.5 498.3,501.3 462.5,501.5 426.6,501.3 390.8,501.5 354.9,501.5 319.0,501.5 283.2,501.6 247.3,501.6 211.4,501.2 175.6,501.5 139.7,501.5 103.9,501.9 68.0,502.1" fill="#41ab5d" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — SemanticChecking</title></polygon>
-<polygon points="68.0,157.7 103.9,165.9 139.7,171.4 175.6,178.0 211.4,169.0 247.3,155.8 283.2,172.7 319.0,170.6 354.9,163.3 390.8,170.0 426.6,171.4 462.5,174.6 498.3,161.8 534.2,173.0 570.1,176.8 605.9,165.3 641.8,173.3 677.7,175.8 713.5,174.1 749.4,173.4 785.2,164.1 821.1,161.4 857.0,165.5 892.8,146.4 928.7,157.7 964.6,152.1 1000.4,154.2 1036.3,150.7 1072.1,150.4 1108.0,181.2 1108.0,258.9 1072.1,232.1 1036.3,232.7 1000.4,236.6 964.6,234.6 928.7,240.0 892.8,227.3 857.0,243.5 821.1,240.0 785.2,249.8 749.4,250.7 713.5,254.7 677.7,252.3 641.8,255.0 605.9,248.3 570.1,253.0 534.2,251.9 498.3,242.5 462.5,252.8 426.6,248.8 390.8,248.4 354.9,241.9 319.0,250.4 283.2,248.9 247.3,236.5 211.4,247.6 175.6,255.7 139.7,252.8 103.9,247.2 68.0,239.1" fill="#006d2c" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — generateIR</title></polygon>
-<polygon points="68.0,155.5 103.9,165.5 139.7,170.0 175.6,175.0 211.4,168.6 247.3,152.1 283.2,168.1 319.0,170.6 354.9,156.1 390.8,167.0 426.6,169.6 462.5,173.2 498.3,159.8 534.2,171.1 570.1,175.2 605.9,165.3 641.8,173.3 677.7,170.6 713.5,174.1 749.4,171.5 785.2,164.1 821.1,159.0 857.0,165.1 892.8,146.4 928.7,156.5 964.6,150.3 1000.4,153.2 1036.3,149.9 1072.1,149.2 1108.0,178.7 1108.0,181.2 1072.1,150.4 1036.3,150.7 1000.4,154.2 964.6,152.1 928.7,157.7 892.8,146.4 857.0,165.5 821.1,161.4 785.2,164.1 749.4,173.4 713.5,174.1 677.7,175.8 641.8,173.3 605.9,165.3 570.1,176.8 534.2,173.0 498.3,161.8 462.5,174.6 426.6,171.4 390.8,170.0 354.9,163.3 319.0,170.6 283.2,172.7 247.3,155.8 211.4,169.0 175.6,178.0 139.7,171.4 103.9,165.9 68.0,157.7" fill="#74c476" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — frontEndExecute (self)</title></polygon>
-<polygon points="68.0,120.0 103.9,131.0 139.7,133.5 175.6,138.8 211.4,131.5 247.3,115.6 283.2,132.5 319.0,135.1 354.9,119.4 390.8,132.9 426.6,135.7 462.5,139.1 498.3,124.9 534.2,136.0 570.1,140.4 605.9,131.0 641.8,137.2 677.7,135.4 713.5,138.5 749.4,136.6 785.2,129.3 821.1,123.4 857.0,129.9 892.8,109.8 928.7,116.2 964.6,109.8 1000.4,115.0 1036.3,110.5 1072.1,108.9 1108.0,141.9 1108.0,178.7 1072.1,149.2 1036.3,149.9 1000.4,153.2 964.6,150.3 928.7,156.5 892.8,146.4 857.0,165.1 821.1,159.0 785.2,164.1 749.4,171.5 713.5,174.1 677.7,170.6 641.8,173.3 605.9,165.3 570.1,175.2 534.2,171.1 498.3,159.8 462.5,173.2 426.6,169.6 390.8,167.0 354.9,156.1 319.0,170.6 283.2,168.1 247.3,152.1 211.4,168.6 175.6,175.0 139.7,170.0 103.9,165.5 68.0,155.5" fill="#e6550d" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — generateOutput (self)</title></polygon>
-<polygon points="68.0,119.9 103.9,129.7 139.7,133.1 175.6,138.7 211.4,127.8 247.3,115.6 283.2,132.4 319.0,135.0 354.9,119.2 390.8,132.6 426.6,135.7 462.5,139.1 498.3,124.7 534.2,135.3 570.1,140.4 605.9,129.0 641.8,137.2 677.7,135.3 713.5,138.4 749.4,136.6 785.2,129.3 821.1,123.3 857.0,129.9 892.8,109.6 928.7,116.1 964.6,109.8 1000.4,114.9 1036.3,109.8 1072.1,108.6 1108.0,141.9 1108.0,141.9 1072.1,108.9 1036.3,110.5 1000.4,115.0 964.6,109.8 928.7,116.2 892.8,109.8 857.0,129.9 821.1,123.4 785.2,129.3 749.4,136.6 713.5,138.5 677.7,135.4 641.8,137.2 605.9,131.0 570.1,140.4 534.2,136.0 498.3,124.9 462.5,139.1 426.6,135.7 390.8,132.9 354.9,119.4 319.0,135.1 283.2,132.5 247.3,115.6 211.4,131.5 175.6,138.8 139.7,133.5 103.9,131.0 68.0,120.0" fill="#969696" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — compileInner (self)</title></polygon>
+<text x="1108.0" y="531.0" text-anchor="end" fill="#e8731a" transform="rotate(-50 1108.0 531.0)">12-19</text>
+<polygon points="68.0,501.9 103.9,501.5 139.7,501.5 175.6,501.2 211.4,501.6 247.3,501.6 283.2,501.5 319.0,501.5 354.9,501.5 390.8,501.3 426.6,501.5 462.5,501.3 498.3,501.5 534.2,501.6 570.1,501.5 605.9,501.4 641.8,501.2 677.7,501.7 713.5,501.6 749.4,502.1 785.2,501.8 821.1,501.5 857.0,492.7 892.8,492.5 928.7,492.2 964.6,492.4 1000.4,492.2 1036.3,491.7 1072.1,494.3 1108.0,494.3 1108.0,516.0 1072.1,516.0 1036.3,516.0 1000.4,516.0 964.6,516.0 928.7,516.0 892.8,516.0 857.0,516.0 821.1,516.0 785.2,516.0 749.4,516.0 713.5,516.0 677.7,516.0 641.8,516.0 605.9,516.0 570.1,516.0 534.2,516.0 498.3,516.0 462.5,516.0 426.6,516.0 390.8,516.0 354.9,516.0 319.0,516.0 283.2,516.0 247.3,516.0 211.4,516.0 175.6,516.0 139.7,516.0 103.9,516.0 68.0,516.0" fill="#c7e9c0" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — parseTranslationUnit</title></polygon>
+<polygon points="68.0,247.2 103.9,252.8 139.7,255.7 175.6,247.6 211.4,236.5 247.3,248.9 283.2,250.4 319.0,241.9 354.9,248.4 390.8,248.8 426.6,252.8 462.5,242.5 498.3,251.9 534.2,253.0 570.1,248.3 605.9,255.0 641.8,252.3 677.7,254.7 713.5,250.7 749.4,249.8 785.2,240.0 821.1,243.5 857.0,227.3 892.8,240.0 928.7,234.6 964.6,236.6 1000.4,232.7 1036.3,232.1 1072.1,258.9 1108.0,259.5 1108.0,494.3 1072.1,494.3 1036.3,491.7 1000.4,492.2 964.6,492.4 928.7,492.2 892.8,492.5 857.0,492.7 821.1,501.5 785.2,501.8 749.4,502.1 713.5,501.6 677.7,501.7 641.8,501.2 605.9,501.4 570.1,501.5 534.2,501.6 498.3,501.5 462.5,501.3 426.6,501.5 390.8,501.3 354.9,501.5 319.0,501.5 283.2,501.5 247.3,501.6 211.4,501.6 175.6,501.2 139.7,501.5 103.9,501.5 68.0,501.9" fill="#41ab5d" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — SemanticChecking</title></polygon>
+<polygon points="68.0,165.9 103.9,171.4 139.7,178.0 175.6,169.0 211.4,155.8 247.3,172.7 283.2,170.6 319.0,163.3 354.9,170.0 390.8,171.4 426.6,174.6 462.5,161.8 498.3,173.0 534.2,176.8 570.1,165.3 605.9,173.3 641.8,175.8 677.7,174.1 713.5,173.4 749.4,164.1 785.2,161.4 821.1,165.5 857.0,146.4 892.8,157.7 928.7,152.1 964.6,154.2 1000.4,150.7 1036.3,150.4 1072.1,181.2 1108.0,181.8 1108.0,259.5 1072.1,258.9 1036.3,232.1 1000.4,232.7 964.6,236.6 928.7,234.6 892.8,240.0 857.0,227.3 821.1,243.5 785.2,240.0 749.4,249.8 713.5,250.7 677.7,254.7 641.8,252.3 605.9,255.0 570.1,248.3 534.2,253.0 498.3,251.9 462.5,242.5 426.6,252.8 390.8,248.8 354.9,248.4 319.0,241.9 283.2,250.4 247.3,248.9 211.4,236.5 175.6,247.6 139.7,255.7 103.9,252.8 68.0,247.2" fill="#006d2c" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — generateIR</title></polygon>
+<polygon points="68.0,165.5 103.9,170.0 139.7,175.0 175.6,168.6 211.4,152.1 247.3,168.1 283.2,170.6 319.0,156.1 354.9,167.0 390.8,169.6 426.6,173.2 462.5,159.8 498.3,171.1 534.2,175.2 570.1,165.3 605.9,173.3 641.8,170.6 677.7,174.1 713.5,171.5 749.4,164.1 785.2,159.0 821.1,165.1 857.0,146.4 892.8,156.5 928.7,150.3 964.6,153.2 1000.4,149.9 1036.3,149.2 1072.1,178.7 1108.0,178.2 1108.0,181.8 1072.1,181.2 1036.3,150.4 1000.4,150.7 964.6,154.2 928.7,152.1 892.8,157.7 857.0,146.4 821.1,165.5 785.2,161.4 749.4,164.1 713.5,173.4 677.7,174.1 641.8,175.8 605.9,173.3 570.1,165.3 534.2,176.8 498.3,173.0 462.5,161.8 426.6,174.6 390.8,171.4 354.9,170.0 319.0,163.3 283.2,170.6 247.3,172.7 211.4,155.8 175.6,169.0 139.7,178.0 103.9,171.4 68.0,165.9" fill="#74c476" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — frontEndExecute (self)</title></polygon>
+<polygon points="68.0,131.0 103.9,133.5 139.7,138.8 175.6,131.5 211.4,115.6 247.3,132.5 283.2,135.1 319.0,119.4 354.9,132.9 390.8,135.7 426.6,139.1 462.5,124.9 498.3,136.0 534.2,140.4 570.1,131.0 605.9,137.2 641.8,135.4 677.7,138.5 713.5,136.6 749.4,129.3 785.2,123.4 821.1,129.9 857.0,109.8 892.8,116.2 928.7,109.8 964.6,115.0 1000.4,110.5 1036.3,108.9 1072.1,141.9 1108.0,143.3 1108.0,178.2 1072.1,178.7 1036.3,149.2 1000.4,149.9 964.6,153.2 928.7,150.3 892.8,156.5 857.0,146.4 821.1,165.1 785.2,159.0 749.4,164.1 713.5,171.5 677.7,174.1 641.8,170.6 605.9,173.3 570.1,165.3 534.2,175.2 498.3,171.1 462.5,159.8 426.6,173.2 390.8,169.6 354.9,167.0 319.0,156.1 283.2,170.6 247.3,168.1 211.4,152.1 175.6,168.6 139.7,175.0 103.9,170.0 68.0,165.5" fill="#e6550d" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — generateOutput (self)</title></polygon>
+<polygon points="68.0,129.7 103.9,133.1 139.7,138.7 175.6,127.8 211.4,115.6 247.3,132.4 283.2,135.0 319.0,119.2 354.9,132.6 390.8,135.7 426.6,139.1 462.5,124.7 498.3,135.3 534.2,140.4 570.1,129.0 605.9,137.2 641.8,135.3 677.7,138.4 713.5,136.6 749.4,129.3 785.2,123.3 821.1,129.9 857.0,109.6 892.8,116.1 928.7,109.8 964.6,114.9 1000.4,109.8 1036.3,108.6 1072.1,141.9 1108.0,143.3 1108.0,143.3 1072.1,141.9 1036.3,108.9 1000.4,110.5 964.6,115.0 928.7,109.8 892.8,116.2 857.0,109.8 821.1,129.9 785.2,123.4 749.4,129.3 713.5,136.6 677.7,138.5 641.8,135.4 605.9,137.2 570.1,131.0 534.2,140.4 498.3,136.0 462.5,124.9 426.6,139.1 390.8,135.7 354.9,132.9 319.0,119.4 283.2,135.1 247.3,132.5 211.4,115.6 175.6,131.5 139.7,138.8 103.9,133.5 68.0,131.0" fill="#969696" fill-opacity="0.9" stroke="#fff" stroke-width="0.4"><title>vector_matrix_overload_set — compileInner (self)</title></polygon>
 <text x="12" y="578" fill="#666" font-weight="600">phase buckets</text>
 <rect x="12" y="586" width="12" height="12" fill="#c7e9c0"/>
 <text x="28" y="596" fill="#222">parseTranslationUnit</text>
@@ -245,7 +247,7 @@ ideal resolution cost is O(n).</p><p style='color:#666;font-size:13px'><b>bucket
 <text x="859" y="668" fill="#222">generateOutput (self)</text>
 <rect x="12" y="676" width="12" height="12" fill="#969696"/>
 <text x="28" y="686" fill="#222">compileInner (self)</text>
-</svg></div><h2 style='font-size:17px;margin:26px 0 8px;border-bottom:2px solid #eee;padding-bottom:4px'>Daily window progress</h2><p style='font-size:15px'>Overall <code>compileInner</code>: 27.0 &rarr; 25.5 ms &nbsp;<b style='color:#1e8449'>-5.6%</b><span style='color:#666;font-size:13px'> &nbsp;(2026-11-18 8ed6534cc &rarr; 2026-12-18 6eea8d2dd)</span></p><p style='color:#666;font-size:13px;margin:10px 0 4px'>Contributors — the mutually-exclusive phase buckets (named leaves + <code>(self)</code> residuals) that tile compileInner; the pp column sums to the overall %. Buckets moving the total by &ge;0.2% are listed, the rest fold into the remainder row. Below them, every other reported counter (nested/overlapping, e.g. serialized-module reads — own change only):</p><table style='border-collapse:collapse;font-size:13px' cellpadding=5><tr><th style='text-align:left'>counter</th><th>&Delta;</th><th>own %</th><th>of total</th></tr><tr><td>SemanticChecking</td><td align=right>-1.9 ms</td><td align=right>-10.5%</td><td align=right>-7.0pp</td></tr><tr><td>parseTranslationUnit</td><td align=right>+0.5 ms</td><td align=right>+55.8%</td><td align=right>+2.0pp</td></tr><tr><td>generateIR</td><td align=right>-0.2 ms</td><td align=right>-4.5%</td><td align=right>-0.9pp</td></tr><tr><td>generateOutput (self)</td><td align=right>+0.1 ms</td><td align=right>+3.6%</td><td align=right>+0.3pp</td></tr><tr><td>(remaining 2 buckets)</td><td align=right>+0.0 ms</td><td align=right>&ndash;</td><td align=right>+0.0pp</td></tr><tr><td>loadBuiltinModule</td><td align=right>-15.7 ms</td><td align=right>-14.6%</td><td align=right style='color:#aaa'>&ndash;</td></tr><tr><td>readSerializedModuleAST</td><td align=right>-9.7 ms</td><td align=right>-25.6%</td><td align=right style='color:#aaa'>&ndash;</td></tr><tr><td>readSerializedModuleIR</td><td align=right>-3.1 ms</td><td align=right>-6.4%</td><td align=right style='color:#aaa'>&ndash;</td></tr></table><p style='color:#666;font-size:13px;margin:14px 0 4px'>Largest day steps (&ge;5% of the previous day, both directions; bisect with <code>git log &lt;c0&gt;..&lt;c1&gt; -- source/</code>):</p><table style='border-collapse:collapse;font-size:13px' cellpadding=5><tr><th style='text-align:left'>boundary</th><th>% vs prev day</th><th style='text-align:left'>commits</th><th style='text-align:left'>top buckets (own %)</th></tr><tr><td>2026-12-17 &rarr; 2026-12-18</td><td align=right style='color:#1e8449;font-weight:600'>-8.2%</td><td><code>2c675bef8..6eea8d2dd</code></td><td>SemanticChecking -9%</td></tr><tr><td>2026-12-11 &rarr; 2026-12-12</td><td align=right style='color:#c0392b;font-weight:600'>+5.2%</td><td><code>664e0ae6d..3245a58e9</code></td><td></td></tr></table><h2 style='font-size:17px;margin:26px 0 8px;border-bottom:2px solid #eee;padding-bottom:4px'>Reproduce</h2><p style='color:#666;font-size:13px;max-width:900px'>Run from the slang repo root. This regenerates the sources below and re-runs this workload's measurement; <code>--gen-dir</code> keeps the generated files (they go to a tempdir and are deleted otherwise).</p><div class='cbox'><button class='copy' type='button' data-copy='repro'>Copy</button><pre id='repro' style='background:#f6f8fa;border:1px solid #e3e6ea;border-radius:6px;padding:12px;overflow:auto;max-height:560px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre;color:#24292f;white-space:pre-wrap'>python3 tools/compile-perf/bench.py --slangc /path/to/slangc --only vector_matrix_overload_set --label repro --gen-dir repro-vector_matrix_overload_set</pre></div><h2 style='font-size:17px;margin:26px 0 8px;border-bottom:2px solid #eee;padding-bottom:4px'>Compiled Slang source</h2><p style='color:#666;font-size:13px'>the complete compiled source (N = 200), shown in full</p><h3 style='font-size:13px;margin:16px 0 4px;color:#444'>vector_matrix_overload_set.slang <span style='font-weight:400;color:#888'>(482 lines)</span></h3><div class='cbox'><button class='copy' type='button' data-copy='src0'>Copy</button><pre id='src0' style='background:#f6f8fa;border:1px solid #e3e6ea;border-radius:6px;padding:12px;overflow:auto;max-height:560px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre;color:#24292f'>// AUTO-GENERATED by perf-suite/workloads.py - do not edit by hand.
+</svg></div><h2 style='font-size:17px;margin:26px 0 8px;border-bottom:2px solid #eee;padding-bottom:4px'>Daily window progress</h2><p style='font-size:15px'>Overall <code>compileInner</code>: 26.3 &rarr; 25.4 ms &nbsp;<b style='color:#1e8449'>-3.5%</b><span style='color:#666;font-size:13px'> &nbsp;(2026-11-20 ef93f4b7d &rarr; 2026-12-19 7e77f5d1b)</span></p><p style='color:#666;font-size:13px;margin:10px 0 4px'>Contributors — the mutually-exclusive phase buckets (named leaves + <code>(self)</code> residuals) that tile compileInner; the pp column sums to the overall %. Buckets moving the total by &ge;0.2% are listed, the rest fold into the remainder row. Below them, every other reported counter (nested/overlapping, e.g. serialized-module reads — own change only):</p><table style='border-collapse:collapse;font-size:13px' cellpadding=5><tr><th style='text-align:left'>counter</th><th>&Delta;</th><th>own %</th><th>of total</th></tr><tr><td>SemanticChecking</td><td align=right>-1.4 ms</td><td align=right>-7.8%</td><td align=right>-5.2pp</td></tr><tr><td>parseTranslationUnit</td><td align=right>+0.5 ms</td><td align=right>+54.2%</td><td align=right>+2.0pp</td></tr><tr><td>generateIR</td><td align=right>-0.2 ms</td><td align=right>-4.3%</td><td align=right>-0.9pp</td></tr><tr><td>frontEndExecute (self)</td><td align=right>+0.2 ms</td><td align=right>&ndash;</td><td align=right>+0.8pp</td></tr><tr><td>compileInner (self)</td><td align=right>-0.1 ms</td><td align=right>-100.0%</td><td align=right>-0.3pp</td></tr><tr><td>(remaining 1 buckets)</td><td align=right>+0.0 ms</td><td align=right>&ndash;</td><td align=right>+0.1pp</td></tr><tr><td>loadBuiltinModule</td><td align=right>-15.5 ms</td><td align=right>-14.5%</td><td align=right style='color:#aaa'>&ndash;</td></tr><tr><td>readSerializedModuleAST</td><td align=right>-14.3 ms</td><td align=right>-34.4%</td><td align=right style='color:#aaa'>&ndash;</td></tr><tr><td>readSerializedModuleIR</td><td align=right>-4.3 ms</td><td align=right>-8.5%</td><td align=right style='color:#aaa'>&ndash;</td></tr></table><p style='color:#666;font-size:13px;margin:14px 0 4px'>Largest day steps (&ge;5% of the previous day, both directions; bisect with <code>git log &lt;c0&gt;..&lt;c1&gt; -- source/</code>):</p><table style='border-collapse:collapse;font-size:13px' cellpadding=5><tr><th style='text-align:left'>boundary</th><th>% vs prev day</th><th style='text-align:left'>commits</th><th style='text-align:left'>top buckets (own %)</th></tr><tr><td>2026-12-17 &rarr; 2026-12-18</td><td align=right style='color:#1e8449;font-weight:600'>-8.2%</td><td><code>2c675bef8..6eea8d2dd</code></td><td>SemanticChecking -9%</td></tr><tr><td>2026-12-11 &rarr; 2026-12-12</td><td align=right style='color:#c0392b;font-weight:600'>+5.2%</td><td><code>664e0ae6d..3245a58e9</code></td><td></td></tr></table><h2 style='font-size:17px;margin:26px 0 8px;border-bottom:2px solid #eee;padding-bottom:4px'>Reproduce</h2><p style='color:#666;font-size:13px;max-width:900px'>Run from the slang repo root. This regenerates the sources below and re-runs this workload's measurement; <code>--gen-dir</code> keeps the generated files (they go to a tempdir and are deleted otherwise).</p><div class='cbox'><button class='copy' type='button' data-copy='repro'>Copy</button><pre id='repro' style='background:#f6f8fa;border:1px solid #e3e6ea;border-radius:6px;padding:12px;overflow:auto;max-height:560px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre;color:#24292f;white-space:pre-wrap'>python3 tools/compile-perf/bench.py --slangc /path/to/slangc --only vector_matrix_overload_set --label repro --gen-dir repro-vector_matrix_overload_set</pre></div><h2 style='font-size:17px;margin:26px 0 8px;border-bottom:2px solid #eee;padding-bottom:4px'>Compiled Slang source</h2><p style='color:#666;font-size:13px'>the complete compiled source (N = 200), shown in full</p><h3 style='font-size:13px;margin:16px 0 4px;color:#444'>vector_matrix_overload_set.slang <span style='font-weight:400;color:#888'>(482 lines)</span></h3><div class='cbox'><button class='copy' type='button' data-copy='src0'>Copy</button><pre id='src0' style='background:#f6f8fa;border:1px solid #e3e6ea;border-radius:6px;padding:12px;overflow:auto;max-height:560px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre;color:#24292f'>// AUTO-GENERATED by perf-suite/workloads.py - do not edit by hand.
 RWStructuredBuffer&lt;float&gt; outBuf;
 
 float mx_mix(float a, float b, float t) { return a + (b - a) * t; }
